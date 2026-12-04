@@ -1,0 +1,13 @@
+digraph MER {
+ graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.5, ranksep=0.8, label="Loja — modelo entidade-relacionamento", labelloc=t, fontsize=20, fontname="DejaVu Sans"];
+ node [shape=record, style="filled", fillcolor="#edf3fa", color="#38546e", fontname="DejaVu Sans", fontsize=11];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#38546e", dir=both, arrowtail=none, arrowhead=none, labeldistance=1.8];
+ cliente [label="{CLIENTE|PK id_cliente\lnome\lemail (UQ)\lcriado_em\l}"];
+ pedido [label="{PEDIDO|PK id_pedido\lFK id_cliente\lsituacao\lcriado_em\lconfirmado_em\lcancelado_em\l}"];
+ item [label="{ITEM_PEDIDO|PK/FK id_pedido\lPK/FK id_produto\lquantidade\lpreco_unitario\l}", fillcolor="#e2f4ef"];
+ produto [label="{PRODUTO|PK id_produto\lnome\lpreco_atual\lestoque\lsituacao\l}"];
+ cliente -> pedido [taillabel="1", headlabel="0..N", label=" realiza "];
+ pedido -> item [taillabel="1", headlabel="0..N", label=" contém "];
+ produto -> item [taillabel="1", headlabel="0..N", label=" integra "];
+ {rank=same; pedido; produto;}
+}
